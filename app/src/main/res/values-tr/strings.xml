@@ -210,6 +210,10 @@
     <string name="editor_zoom_reset">Yakınlaştırmayı %100\'e sıfırla</string>
     <string name="editor_edit_selected_text">Düzenle</string>
     <string name="editor_delete_selected_text">Sil</string>
+    <string name="editor_whiteout_box">Kutu</string>
+    <string name="editor_whiteout_brush">Fırça</string>
+    <string name="editor_whiteout_auto_bg">Otomatik Zemin</string>
+    <string name="editor_whiteout_pure_white">Saf Beyaz</string>
     <string name="editor_dialog_text_edit_title">Metni Düzenle / Değiştir</string>
     <string name="editor_dialog_add_text_title">Metin Ekle</string>
     <string name="editor_dialog_text_placeholder">Metninizi yazın…</string>

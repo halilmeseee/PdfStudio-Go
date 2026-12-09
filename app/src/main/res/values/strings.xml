@@ -210,6 +210,10 @@
     <string name="editor_zoom_reset">Reset zoom to 100%</string>
     <string name="editor_edit_selected_text">Edit Text</string>
     <string name="editor_delete_selected_text">Delete</string>
+    <string name="editor_whiteout_box">Box</string>
+    <string name="editor_whiteout_brush">Brush</string>
+    <string name="editor_whiteout_auto_bg">Auto BG</string>
+    <string name="editor_whiteout_pure_white">Pure White</string>
     <string name="editor_dialog_text_edit_title">Edit / Replace Text</string>
     <string name="editor_dialog_add_text_title">Add Text</string>
     <string name="editor_dialog_text_placeholder">Type your text…</string>

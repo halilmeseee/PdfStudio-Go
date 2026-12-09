@@ -149,10 +149,41 @@ private enum class CanvasGestureMode {
     NONE,
     TRANSFORM,
     DRAW_STROKE,
-    DRAW_WHITEOUT,
+    DRAW_WHITEOUT_RECT,
+    DRAW_WHITEOUT_BRUSH,
     DRAG_OR_TAP_TEXT,
     RESIZE_TEXT,
     TAP_NEW_TEXT
+}
+
+private enum class WhiteoutShapeMode {
+    BOX,
+    BRUSH
+}
+
+private fun normalizeWhiteoutRect(
+    start: NormalizedPoint,
+    end: NormalizedPoint,
+    strokeWidthRef: Float
+): FloatArray {
+    var left = min(start.x, end.x).coerceIn(0f, 1f)
+    var right = max(start.x, end.x).coerceIn(0f, 1f)
+    var top = min(start.y, end.y).coerceIn(0f, 1f)
+    var bottom = max(start.y, end.y).coerceIn(0f, 1f)
+
+    // Ensure horizontal swipes across a line of text or single taps never collapse to a 0px sliver
+    val minBand = ((strokeWidthRef * 2.0f) / 1000f).coerceIn(0.018f, 0.065f)
+    if (bottom - top < minBand) {
+        val midY = (top + bottom) / 2f
+        top = (midY - minBand / 2f).coerceIn(0f, 1f - minBand)
+        bottom = (top + minBand).coerceAtMost(1f)
+    }
+    if (right - left < minBand) {
+        val midX = (left + right) / 2f
+        left = (midX - minBand / 2f).coerceIn(0f, 1f - minBand)
+        right = (left + minBand).coerceAtMost(1f)
+    }
+    return floatArrayOf(left, top, right, bottom)
 }
 
 @Composable
@@ -208,7 +239,9 @@ fun PageEditorScreen(
     var activeTool by remember { mutableStateOf(PageEditorTool.PEN) }
     var drawSwatch by remember { mutableStateOf(EditorSwatches[1]) } // Crimson default for drawing
     var textSwatch by remember { mutableStateOf(EditorSwatches[0]) } // Black default for text
-    var strokeWidthRef by remember { mutableFloatStateOf(8f) }
+    var strokeWidthRef by remember { mutableFloatStateOf(10f) }
+    var whiteoutMode by remember { mutableStateOf(WhiteoutShapeMode.BOX) }
+    var whiteoutAutoMatchBg by remember { mutableStateOf(true) }
 
     // Typography state (8pt..72pt + built-in & imported custom fonts)
     var textFontFamily by remember { mutableStateOf(EditorFontFamily.SANS_SERIF) }
@@ -262,9 +295,19 @@ fun PageEditorScreen(
 
     // Live in-progress gestures
     var activeStrokePoints by remember { mutableStateOf<List<NormalizedPoint>>(emptyList()) }
+    var activeWhiteoutPoints by remember { mutableStateOf<List<NormalizedPoint>>(emptyList()) }
     var whiteoutStart by remember { mutableStateOf<NormalizedPoint?>(null) }
     var whiteoutEnd by remember { mutableStateOf<NormalizedPoint?>(null) }
+    var liveWhiteoutBgArgb by remember { mutableIntStateOf(android.graphics.Color.WHITE) }
     var pendingTextDialog by remember { mutableStateOf<PendingTextDialog?>(null) }
+
+    fun clearActiveGestures() {
+        activeStrokePoints = emptyList()
+        activeWhiteoutPoints = emptyList()
+        whiteoutStart = null
+        whiteoutEnd = null
+        draggingTextBox = null
+    }
 
     val isTextTool = activeTool == PageEditorTool.TEXT_EDIT || activeTool == PageEditorTool.ADD_TEXT
     val selectedTextBox = remember(annotations, selectedTextBoxId) {
@@ -412,7 +455,12 @@ fun PageEditorScreen(
             }
 
             IconButton(
-                onClick = { if (canUndo) historyIndex-- },
+                onClick = {
+                    if (canUndo) {
+                        clearActiveGestures()
+                        historyIndex--
+                    }
+                },
                 enabled = canUndo,
                 modifier = Modifier.size(38.dp)
             ) {
@@ -424,7 +472,12 @@ fun PageEditorScreen(
             }
 
             IconButton(
-                onClick = { if (canRedo) historyIndex++ },
+                onClick = {
+                    if (canRedo) {
+                        clearActiveGestures()
+                        historyIndex++
+                    }
+                },
                 enabled = canRedo,
                 modifier = Modifier.size(38.dp)
             ) {
@@ -501,6 +554,8 @@ fun PageEditorScreen(
                     val currentAnnotations by rememberUpdatedState(annotations)
                     val currentDrawSwatch by rememberUpdatedState(drawSwatch)
                     val currentStrokeWidthRef by rememberUpdatedState(strokeWidthRef)
+                    val currentWhiteoutMode by rememberUpdatedState(whiteoutMode)
+                    val currentWhiteoutAutoBg by rememberUpdatedState(whiteoutAutoMatchBg)
                     val currentSelectedTextBoxId by rememberUpdatedState(selectedTextBoxId)
                     val currentZoom by rememberUpdatedState(zoomScale)
                     val currentPan by rememberUpdatedState(panOffset)
@@ -616,9 +671,24 @@ fun PageEditorScreen(
                                                 y = downNorm.y.coerceIn(0f, 1f)
                                             )
                                             if (tool == PageEditorTool.WHITEOUT) {
-                                                mode = CanvasGestureMode.DRAW_WHITEOUT
-                                                whiteoutStart = clamped
-                                                whiteoutEnd = clamped
+                                                val bgArgb = if (currentWhiteoutAutoBg) {
+                                                    pageEditorEngine.sampleBackgroundColor(
+                                                        bitmap = currentBmp,
+                                                        normX = clamped.x,
+                                                        normY = clamped.y
+                                                    )
+                                                } else {
+                                                    android.graphics.Color.WHITE
+                                                }
+                                                liveWhiteoutBgArgb = bgArgb or (0xFF shl 24)
+                                                if (currentWhiteoutMode == WhiteoutShapeMode.BRUSH) {
+                                                    mode = CanvasGestureMode.DRAW_WHITEOUT_BRUSH
+                                                    activeWhiteoutPoints = listOf(clamped)
+                                                } else {
+                                                    mode = CanvasGestureMode.DRAW_WHITEOUT_RECT
+                                                    whiteoutStart = clamped
+                                                    whiteoutEnd = clamped
+                                                }
                                             } else {
                                                 mode = CanvasGestureMode.DRAW_STROKE
                                                 activeStrokePoints = listOf(clamped)
@@ -645,22 +715,44 @@ fun PageEditorScreen(
                                                         activeStrokePoints = emptyList()
                                                     }
                                                 }
-                                                CanvasGestureMode.DRAW_WHITEOUT -> {
+                                                CanvasGestureMode.DRAW_WHITEOUT_RECT -> {
                                                     val s = whiteoutStart
                                                     val e = whiteoutEnd
-                                                    if (s != null && e != null &&
-                                                        (abs(e.x - s.x) > 0.005f || abs(e.y - s.y) > 0.005f)
-                                                    ) {
+                                                    if (s != null && e != null) {
+                                                        val bounds = normalizeWhiteoutRect(s, e, currentStrokeWidthRef)
+                                                        val midX = (bounds[0] + bounds[2]) / 2f
+                                                        val midY = (bounds[1] + bounds[3]) / 2f
+                                                        val bgArgb = if (currentWhiteoutAutoBg) {
+                                                            pageEditorEngine.sampleBackgroundColor(
+                                                                bitmap = currentBmp,
+                                                                normX = midX,
+                                                                normY = midY
+                                                            )
+                                                        } else {
+                                                            android.graphics.Color.WHITE
+                                                        }
                                                         val rect = PageAnnotation.WhiteoutRect(
-                                                            left = min(s.x, e.x),
-                                                            top = min(s.y, e.y),
-                                                            right = max(s.x, e.x),
-                                                            bottom = max(s.y, e.y)
+                                                            left = bounds[0],
+                                                            top = bounds[1],
+                                                            right = bounds[2],
+                                                            bottom = bounds[3],
+                                                            backgroundColorArgb = bgArgb or (0xFF shl 24)
                                                         )
                                                         commitAnnotations(currentAnnotations + rect)
                                                     }
                                                     whiteoutStart = null
                                                     whiteoutEnd = null
+                                                }
+                                                CanvasGestureMode.DRAW_WHITEOUT_BRUSH -> {
+                                                    if (activeWhiteoutPoints.isNotEmpty()) {
+                                                        val maskStroke = PageAnnotation.WhiteoutStroke(
+                                                            points = activeWhiteoutPoints,
+                                                            widthRef = currentStrokeWidthRef,
+                                                            backgroundColorArgb = liveWhiteoutBgArgb or (0xFF shl 24)
+                                                        )
+                                                        commitAnnotations(currentAnnotations + maskStroke)
+                                                        activeWhiteoutPoints = emptyList()
+                                                    }
                                                 }
                                                 CanvasGestureMode.DRAG_OR_TAP_TEXT -> {
                                                     val movedBox = draggingTextBox
@@ -721,10 +813,7 @@ fun PageEditorScreen(
                                         if (pressed.size >= 2) {
                                             if (mode != CanvasGestureMode.TRANSFORM) {
                                                 mode = CanvasGestureMode.TRANSFORM
-                                                activeStrokePoints = emptyList()
-                                                whiteoutStart = null
-                                                whiteoutEnd = null
-                                                draggingTextBox = null
+                                                clearActiveGestures()
                                             }
 
                                             val zoomChange = event.calculateZoom()
@@ -773,12 +862,20 @@ fun PageEditorScreen(
                                                 )
                                                 activeStrokePoints = activeStrokePoints + pt
                                             }
-                                            CanvasGestureMode.DRAW_WHITEOUT -> {
+                                            CanvasGestureMode.DRAW_WHITEOUT_RECT -> {
                                                 change.consume()
                                                 whiteoutEnd = NormalizedPoint(
                                                     x = norm.x.coerceIn(0f, 1f),
                                                     y = norm.y.coerceIn(0f, 1f)
                                                 )
+                                            }
+                                            CanvasGestureMode.DRAW_WHITEOUT_BRUSH -> {
+                                                change.consume()
+                                                val pt = NormalizedPoint(
+                                                    x = norm.x.coerceIn(0f, 1f),
+                                                    y = norm.y.coerceIn(0f, 1f)
+                                                )
+                                                activeWhiteoutPoints = activeWhiteoutPoints + pt
                                             }
                                             CanvasGestureMode.DRAG_OR_TAP_TEXT -> {
                                                 val box = targetTextBox
@@ -834,13 +931,23 @@ fun PageEditorScreen(
 
                             Canvas(modifier = Modifier.fillMaxSize()) {
                                 val activeDragBox = draggingTextBox
-                                val liveAnnotations = buildList {
+                                val invZoom = 1f / zoomScale.coerceAtLeast(1f)
+                                val resolvedAnnotations = buildList {
                                     for (ann in annotations) {
                                         if (activeDragBox != null && ann.id == activeDragBox.id) {
                                             add(activeDragBox)
                                         } else {
                                             add(ann)
                                         }
+                                    }
+                                    if (activeWhiteoutPoints.isNotEmpty()) {
+                                        add(
+                                            PageAnnotation.WhiteoutStroke(
+                                                points = activeWhiteoutPoints,
+                                                widthRef = strokeWidthRef,
+                                                backgroundColorArgb = liveWhiteoutBgArgb or (0xFF shl 24)
+                                            )
+                                        )
                                     }
                                     if (activeStrokePoints.isNotEmpty()) {
                                         add(
@@ -854,12 +961,23 @@ fun PageEditorScreen(
                                     }
                                 }
 
-                                // Render annotations in exact z-order: strokes/whiteouts via nativeCanvas and
-                                // TextBox live preview via Compose FontFamily(Font(File(fontPath))) + TextMeasurer.
-                                for (ann in liveAnnotations) {
+                                // STRICT LAYER Z-INDEX ORDER (matching PdfDocument flattening 1:1):
+                                // Layer 1: Base PDF page bitmap (Image underneath this Canvas)
+                                // Layer 2: Whiteout masks (rectangles & strokes + live drag rect) — FIRST
+                                for (ann in resolvedAnnotations) {
                                     when (ann) {
-                                        is PageAnnotation.WhiteoutRect,
-                                        is PageAnnotation.Stroke -> {
+                                        is PageAnnotation.WhiteoutRect -> {
+                                            val left = ann.left * size.width
+                                            val top = ann.top * size.height
+                                            val rectW = (ann.right - ann.left) * size.width
+                                            val rectH = (ann.bottom - ann.top) * size.height
+                                            drawRect(
+                                                color = Color(ann.backgroundColorArgb or (0xFF shl 24)),
+                                                topLeft = Offset(left, top),
+                                                size = Size(rectW, rectH)
+                                            )
+                                        }
+                                        is PageAnnotation.WhiteoutStroke -> {
                                             drawIntoCanvas { canvas ->
                                                 pageEditorEngine.drawSingleAnnotation(
                                                     canvas = canvas.nativeCanvas,
@@ -870,56 +988,92 @@ fun PageEditorScreen(
                                                 )
                                             }
                                         }
-                                        is PageAnnotation.TextBox -> {
-                                            if (ann.text.isEmpty()) continue
-                                            val textSizePx = pageEditorEngine.resolveTextSizePx(
-                                                fontSizePt = ann.fontSizePt,
-                                                targetCanvasWidth = size.width,
+                                        else -> Unit
+                                    }
+                                }
+
+                                val ws = whiteoutStart
+                                val we = whiteoutEnd
+                                val liveWhiteoutBounds = if (ws != null && we != null) {
+                                    normalizeWhiteoutRect(ws, we, strokeWidthRef)
+                                } else null
+
+                                if (liveWhiteoutBounds != null) {
+                                    val left = liveWhiteoutBounds[0] * size.width
+                                    val top = liveWhiteoutBounds[1] * size.height
+                                    val rectW = (liveWhiteoutBounds[2] - liveWhiteoutBounds[0]) * size.width
+                                    val rectH = (liveWhiteoutBounds[3] - liveWhiteoutBounds[1]) * size.height
+                                    drawRect(
+                                        color = Color(liveWhiteoutBgArgb or (0xFF shl 24)),
+                                        topLeft = Offset(left, top),
+                                        size = Size(rectW, rectH)
+                                    )
+                                }
+
+                                // Layer 3: Pen & Highlighter strokes — SECOND
+                                for (ann in resolvedAnnotations) {
+                                    if (ann is PageAnnotation.Stroke) {
+                                        drawIntoCanvas { canvas ->
+                                            pageEditorEngine.drawSingleAnnotation(
+                                                canvas = canvas.nativeCanvas,
+                                                width = size.width,
+                                                height = size.height,
+                                                annotation = ann,
                                                 pdfPageWidthPt = pdfWidthPt
-                                            )
-                                            if (ann.hasWhiteoutBackground) {
-                                                val maskRect = pageEditorEngine.measureTextBoxRect(
-                                                    annotation = ann,
-                                                    canvasWidth = size.width,
-                                                    canvasHeight = size.height,
-                                                    pdfPageWidthPt = pdfWidthPt
-                                                )
-                                                drawRect(
-                                                    color = Color(ann.backgroundColorArgb or (0xFF shl 24)),
-                                                    topLeft = Offset(maskRect.left, maskRect.top),
-                                                    size = Size(maskRect.width(), maskRect.height())
-                                                )
-                                            }
-                                            val composeFamily = resolveComposeFontFamily(
-                                                builtIn = ann.fontFamily,
-                                                customPath = ann.customFontPath
-                                            )
-                                            val layout = textMeasurer.measure(
-                                                text = ann.text,
-                                                style = TextStyle(
-                                                    color = Color(ann.colorArgb),
-                                                    fontFamily = composeFamily,
-                                                    fontSize = textSizePx.toSp(),
-                                                    fontWeight = if (ann.isBold) FontWeight.Bold else FontWeight.Normal,
-                                                    fontStyle = if (ann.isItalic) FontStyle.Italic else FontStyle.Normal,
-                                                    lineHeight = (textSizePx * 1.18f).toSp(),
-                                                    platformStyle = PlatformTextStyle(includeFontPadding = false)
-                                                )
-                                            )
-                                            drawText(
-                                                textLayoutResult = layout,
-                                                topLeft = Offset(ann.x * size.width, ann.y * size.height)
                                             )
                                         }
                                     }
                                 }
 
-                                // Draw interactive bounding box borders & corner handle for placed text boxes
-                                val invZoom = 1f / zoomScale.coerceAtLeast(1f)
+                                // Layer 4: Text Edit & Add Text boxes — LAST (highest Z-index, ALWAYS on top of Whiteout)
+                                for (ann in resolvedAnnotations) {
+                                    if (ann !is PageAnnotation.TextBox || ann.text.isEmpty()) continue
+                                    val textSizePx = pageEditorEngine.resolveTextSizePx(
+                                        fontSizePt = ann.fontSizePt,
+                                        targetCanvasWidth = size.width,
+                                        pdfPageWidthPt = pdfWidthPt
+                                    )
+                                    if (ann.hasWhiteoutBackground) {
+                                        val maskRect = pageEditorEngine.measureTextBoxRect(
+                                            annotation = ann,
+                                            canvasWidth = size.width,
+                                            canvasHeight = size.height,
+                                            pdfPageWidthPt = pdfWidthPt
+                                        )
+                                        drawRect(
+                                            color = Color(ann.backgroundColorArgb or (0xFF shl 24)),
+                                            topLeft = Offset(maskRect.left, maskRect.top),
+                                            size = Size(maskRect.width(), maskRect.height())
+                                        )
+                                    }
+                                    val composeFamily = resolveComposeFontFamily(
+                                        builtIn = ann.fontFamily,
+                                        customPath = ann.customFontPath
+                                    )
+                                    val layout = textMeasurer.measure(
+                                        text = ann.text,
+                                        style = TextStyle(
+                                            color = Color(ann.colorArgb),
+                                            fontFamily = composeFamily,
+                                            fontSize = textSizePx.toSp(),
+                                            fontWeight = if (ann.isBold) FontWeight.Bold else FontWeight.Normal,
+                                            fontStyle = if (ann.isItalic) FontStyle.Italic else FontStyle.Normal,
+                                            lineHeight = (textSizePx * 1.18f).toSp(),
+                                            platformStyle = PlatformTextStyle(includeFontPadding = false)
+                                        )
+                                    )
+                                    drawText(
+                                        textLayoutResult = layout,
+                                        topLeft = Offset(ann.x * size.width, ann.y * size.height)
+                                    )
+                                }
+
+                                // Layer 5 (interactive UI overlays only, never flattened):
+                                // Bounding box borders & corner handle for placed text boxes
                                 val accentBlue = Color(0xFF2563EB)
                                 val subtleSlate = Color(0xFF64748B).copy(alpha = 0.55f)
 
-                                for (ann in liveAnnotations) {
+                                for (ann in resolvedAnnotations) {
                                     if (ann !is PageAnnotation.TextBox) continue
                                     val isSelected = ann.id == selectedTextBoxId
                                     if (!isSelected && !isTextTool) continue
@@ -938,7 +1092,6 @@ fun PageEditorScreen(
                                             size = Size(rect.width(), rect.height()),
                                             style = Stroke(width = 2.dp.toPx() * invZoom)
                                         )
-                                        // Alignment corner anchor dots (TL, TR, BL)
                                         val smallDotR = 3.2.dp.toPx() * invZoom
                                         listOf(
                                             Offset(rect.left, rect.top),
@@ -953,7 +1106,6 @@ fun PageEditorScreen(
                                                 style = Stroke(width = 1.5.dp.toPx() * invZoom)
                                             )
                                         }
-                                        // Prominent bottom-right resize corner handle
                                         val handleCenter = Offset(rect.right, rect.bottom)
                                         val handleR = 6.8.dp.toPx() * invZoom
                                         drawCircle(color = Color.White, radius = handleR, center = handleCenter)
@@ -979,25 +1131,18 @@ fun PageEditorScreen(
                                     }
                                 }
 
-                                // Live whiteout drag preview rectangle
-                                val ws = whiteoutStart
-                                val we = whiteoutEnd
-                                if (ws != null && we != null) {
-                                    val left = min(ws.x, we.x) * size.width
-                                    val top = min(ws.y, we.y) * size.height
-                                    val rectW = abs(we.x - ws.x) * size.width
-                                    val rectH = abs(we.y - ws.y) * size.height
-                                    drawRect(
-                                        color = Color.White,
-                                        topLeft = Offset(left, top),
-                                        size = Size(rectW, rectH)
-                                    )
+                                // Dashed outline guide while dragging a Whiteout rectangle
+                                if (liveWhiteoutBounds != null) {
+                                    val left = liveWhiteoutBounds[0] * size.width
+                                    val top = liveWhiteoutBounds[1] * size.height
+                                    val rectW = (liveWhiteoutBounds[2] - liveWhiteoutBounds[0]) * size.width
+                                    val rectH = (liveWhiteoutBounds[3] - liveWhiteoutBounds[1]) * size.height
                                     drawRect(
                                         color = Color(0xFF64748B),
                                         topLeft = Offset(left, top),
                                         size = Size(rectW, rectH),
                                         style = Stroke(
-                                            width = 2.dp.toPx() * invZoom,
+                                            width = 1.8.dp.toPx() * invZoom,
                                             pathEffect = PathEffect.dashPathEffect(
                                                 floatArrayOf(10f * invZoom, 8f * invZoom),
                                                 0f
@@ -1352,8 +1497,67 @@ fun PageEditorScreen(
                             }
                         }
                     }
+                } else if (activeTool == PageEditorTool.WHITEOUT) {
+                    // Whiteout (Daksil) controls: Box / Brush mode + Auto Background / Pure White + Thickness
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        WhiteoutOptionChip(
+                            label = stringResource(R.string.editor_whiteout_box),
+                            selected = whiteoutMode == WhiteoutShapeMode.BOX,
+                            onClick = { whiteoutMode = WhiteoutShapeMode.BOX }
+                        )
+                        WhiteoutOptionChip(
+                            label = stringResource(R.string.editor_whiteout_brush),
+                            selected = whiteoutMode == WhiteoutShapeMode.BRUSH,
+                            onClick = { whiteoutMode = WhiteoutShapeMode.BRUSH }
+                        )
+                        Box(
+                            modifier = Modifier
+                                .height(20.dp)
+                                .width(1.dp)
+                                .background(ext.subtleBorder)
+                        )
+                        WhiteoutOptionChip(
+                            label = stringResource(R.string.editor_whiteout_auto_bg),
+                            selected = whiteoutAutoMatchBg,
+                            onClick = { whiteoutAutoMatchBg = true }
+                        )
+                        WhiteoutOptionChip(
+                            label = stringResource(R.string.editor_whiteout_pure_white),
+                            selected = !whiteoutAutoMatchBg,
+                            onClick = { whiteoutAutoMatchBg = false }
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(R.string.editor_stroke_width),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = ext.textSecondary
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Slider(
+                            value = strokeWidthRef,
+                            onValueChange = { strokeWidthRef = it },
+                            valueRange = 4f..32f,
+                            modifier = Modifier.weight(1f),
+                            colors = SliderDefaults.colors(
+                                thumbColor = PdfStudioColors.AccentCrimson,
+                                activeTrackColor = PdfStudioColors.AccentCrimson,
+                                inactiveTrackColor = ext.elevatedSurface
+                            )
+                        )
+                    }
                 } else {
-                    // Drawing tools: Color swatch row + stroke width slider
+                    // Drawing tools (Pen / Highlighter): Color swatch row + stroke width slider
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -1561,6 +1765,41 @@ fun PageEditorScreen(
                     )
                 }
             }
+        )
+    }
+}
+
+@Composable
+private fun WhiteoutOptionChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val ext = PdfStudioThemeTokens.extended
+    val bg = if (selected) {
+        PdfStudioColors.AccentCrimson.copy(alpha = if (ext.isDark) 0.24f else 0.14f)
+    } else {
+        ext.elevatedSurface
+    }
+    val borderColor = if (selected) PdfStudioColors.AccentCrimson.copy(alpha = 0.7f) else ext.subtleBorder
+    val textColor = if (selected) PdfStudioColors.AccentCrimson else ext.textPrimary
+
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(10.dp))
+            .background(bg)
+            .border(1.dp, borderColor, RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+            ),
+            color = textColor,
+            maxLines = 1
         )
     }
 }

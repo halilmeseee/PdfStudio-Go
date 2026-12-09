@@ -8,14 +8,15 @@ A fast, 100% offline open-source PDF toolkit for Android phones and tablets, bui
 - **Split PDF** — Extract page ranges (e.g. `1-3, 5`), split every page individually, or split into fixed-size chunks.
 - **Compress PDF** — Reduce file size using 300 DPI (High Quality), 150 DPI (Balanced), or 96 DPI (Maximum) presets.
 - **Edit & Delete Pages** — Visual page organizer to reorder, rotate (90° CW/CCW), insert blank or image pages, extract single pages, or bulk-delete odd/even/selected pages.
-- **Interactive Page Editor** — Annotate and edit PDF pages directly on-device:
+- **Interactive Page Editor** — Annotate and edit PDF pages directly on-device with strict 4-layer Z-index ordering (Base PDF page → Whiteout masks → Pen & Highlighter strokes → Text boxes always on top):
   - **Text Edit & Add Text** with draggable bounding boxes, corner-handle resizing, automatic background-matching opaque whiteout masks, font family selection (`Sans-Serif`, `Serif`, `Monospace`, plus imported custom `.ttf`/`.otf` fonts), `8pt`–`72pt` sizing, **Bold** / *Italic* toggles, and color swatches.
-  - **Whiteout, Pen & Highlighter** tools with customizable stroke width and color.
+  - **Whiteout (Daksil) Box & Brush** with 100% opaque **Auto-BG** page background sampling or **Pure White** fill, smart minimum-band expansion for single-line wipes, and clean non-destructive Undo / Redo.
+  - **Pen & Highlighter** tools with customizable stroke width and color swatches.
   - **2-Finger Pinch-to-Zoom (1.0x–5.0x) & Pan** with accurate normalized coordinate mapping into 72-DPI `PdfDocument` vector space and a `100%` reset button.
   - Full Undo / Redo history.
 - **PPTX ↔ PDF Conversion** — Convert PDF pages into 16:9 PowerPoint presentations (`.pptx`) or turn `.pptx` decks into multi-page PDFs locally.
 - **Custom Fonts Management** — Import `.ttf` / `.otf` font files from device storage in Settings and use them in both live Page Editor previews and exported PDFs.
-- **Localization & Theming** — English and Turkish (`Türkçe`) UI with Dark, Light, and System themes, plus a frosted-glass floating bottom navigation dock.
+- **Localization & Liquid Glass UI** — English and Turkish (`Türkçe`) UI with Dark, Light, and System themes, minimal top bar, clean About card, and a pure neutral frosted Liquid Glass floating bottom dock with spring press-and-hold magnification.
 
 ## Architecture
 

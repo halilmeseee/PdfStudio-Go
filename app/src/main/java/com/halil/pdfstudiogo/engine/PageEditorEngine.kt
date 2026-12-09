@@ -68,7 +68,15 @@ sealed class PageAnnotation {
         val left: Float,
         val top: Float,
         val right: Float,
-        val bottom: Float
+        val bottom: Float,
+        val backgroundColorArgb: Int = Color.WHITE
+    ) : PageAnnotation()
+
+    data class WhiteoutStroke(
+        override val id: String = UUID.randomUUID().toString(),
+        val points: List<NormalizedPoint>,
+        val widthRef: Float,
+        val backgroundColorArgb: Int = Color.WHITE
     ) : PageAnnotation()
 
     data class TextBox(
@@ -247,7 +255,7 @@ class PageEditorEngine {
         }
         val cx = (normX.coerceIn(0f, 1f) * (bitmap.width - 1)).roundToInt()
         val cy = (normY.coerceIn(0f, 1f) * (bitmap.height - 1)).roundToInt()
-        val radius = max(6, (min(bitmap.width, bitmap.height) * 0.032f).roundToInt())
+        val radius = max(12, (min(bitmap.width, bitmap.height) * 0.048f).roundToInt())
 
         val buckets = HashMap<Int, MutableList<Int>>()
         val gridSteps = 3 // 7x7 = 49 samples
@@ -264,16 +272,33 @@ class PageEditorEngine {
             }
         }
 
-        val dominant = buckets.values.maxByOrNull { it.size } ?: return Color.WHITE
+        // Prefer a substantial paper-bright cluster (>= 20% of samples and luminance >= 230)
+        // so dragging tightly over dense dark text still picks clean paper background instead of ink.
+        val paperBucket = buckets.values
+            .filter { it.size >= 10 }
+            .maxByOrNull { cluster ->
+                val avgLum = cluster.map { px ->
+                    0.299 * Color.red(px) + 0.587 * Color.green(px) + 0.114 * Color.blue(px)
+                }.average()
+                if (avgLum >= 230.0) cluster.size else -1
+            }
+            ?.takeIf { cluster ->
+                val avgLum = cluster.map { px ->
+                    0.299 * Color.red(px) + 0.587 * Color.green(px) + 0.114 * Color.blue(px)
+                }.average()
+                avgLum >= 230.0
+            }
+
+        val chosen = paperBucket ?: buckets.values.maxByOrNull { it.size } ?: return Color.WHITE
         var sumR = 0L
         var sumG = 0L
         var sumB = 0L
-        for (px in dominant) {
+        for (px in chosen) {
             sumR += Color.red(px)
             sumG += Color.green(px)
             sumB += Color.blue(px)
         }
-        val count = dominant.size.coerceAtLeast(1)
+        val count = chosen.size.coerceAtLeast(1)
         return Color.argb(
             255,
             (sumR / count).toInt().coerceIn(0, 255),
@@ -326,6 +351,14 @@ class PageEditorEngine {
      * Draws all annotations onto the given Android Canvas using normalized 0..1 page coordinates.
      * Shared identically by both the interactive Compose preview and the 72-DPI PdfDocument flattener.
      */
+    /**
+     * Draws all annotations onto the given Android Canvas using normalized 0..1 page coordinates
+     * with strict layer Z-index ordering:
+     *   1. Base PDF page bitmap (already drawn underneath)
+     *   2. Whiteout masks (rectangles & strokes) — drawn FIRST
+     *   3. Pen & Highlighter strokes — drawn SECOND
+     *   4. Text Edit & Add Text boxes — drawn LAST (highest Z-index, never buried under Whiteout)
+     */
     fun drawAnnotationsOnCanvas(
         canvas: Canvas,
         width: Float,
@@ -334,8 +367,23 @@ class PageEditorEngine {
         pdfPageWidthPt: Float = 595f
     ) {
         if (width <= 0f || height <= 0f) return
+        // Layer 2: Whiteout masks
         for (annotation in annotations) {
-            drawSingleAnnotation(canvas, width, height, annotation, pdfPageWidthPt)
+            if (annotation is PageAnnotation.WhiteoutRect || annotation is PageAnnotation.WhiteoutStroke) {
+                drawSingleAnnotation(canvas, width, height, annotation, pdfPageWidthPt)
+            }
+        }
+        // Layer 3: Pen & Highlighter strokes
+        for (annotation in annotations) {
+            if (annotation is PageAnnotation.Stroke) {
+                drawSingleAnnotation(canvas, width, height, annotation, pdfPageWidthPt)
+            }
+        }
+        // Layer 4: Text boxes (always top-most)
+        for (annotation in annotations) {
+            if (annotation is PageAnnotation.TextBox) {
+                drawSingleAnnotation(canvas, width, height, annotation, pdfPageWidthPt)
+            }
         }
     }
 
@@ -352,7 +400,7 @@ class PageEditorEngine {
         when (annotation) {
             is PageAnnotation.WhiteoutRect -> {
                 val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    color = Color.WHITE
+                    color = annotation.backgroundColorArgb or (0xFF shl 24)
                     alpha = 255
                     style = Paint.Style.FILL
                 }
@@ -363,6 +411,38 @@ class PageEditorEngine {
                     annotation.bottom * height,
                     paint
                 )
+            }
+
+            is PageAnnotation.WhiteoutStroke -> {
+                if (annotation.points.isEmpty()) return
+                val strokePx = (annotation.widthRef * unit * 2.4f).coerceAtLeast(4f)
+                val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = annotation.backgroundColorArgb or (0xFF shl 24)
+                    alpha = 255
+                    style = Paint.Style.STROKE
+                    strokeWidth = strokePx
+                    strokeCap = Paint.Cap.ROUND
+                    strokeJoin = Paint.Join.ROUND
+                }
+                if (annotation.points.size == 1) {
+                    val pt = annotation.points[0]
+                    paint.style = Paint.Style.FILL
+                    canvas.drawCircle(pt.x * width, pt.y * height, strokePx / 2f, paint)
+                } else {
+                    val path = Path()
+                    val first = annotation.points[0]
+                    path.moveTo(first.x * width, first.y * height)
+                    for (i in 1 until annotation.points.size) {
+                        val prev = annotation.points[i - 1]
+                        val curr = annotation.points[i]
+                        val midX = ((prev.x + curr.x) / 2f) * width
+                        val midY = ((prev.y + curr.y) / 2f) * height
+                        path.quadTo(prev.x * width, prev.y * height, midX, midY)
+                    }
+                    val last = annotation.points.last()
+                    path.lineTo(last.x * width, last.y * height)
+                    canvas.drawPath(path, paint)
+                }
             }
 
             is PageAnnotation.Stroke -> {
