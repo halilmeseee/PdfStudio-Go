@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PdfStudio Go</string>
+
+    <!-- Navigation Dock -->
+    <string name="dock_tools">Tools</string>
+    <string name="dock_recent">Recent</string>
+    <string name="dock_settings">Settings</string>
+
+    <!-- Home / Tools Screen -->
+    <string name="home_welcome_title">Welcome to PdfStudio Go</string>
+    <string name="home_welcome_subtitle" formatted="false">Fast, 100% offline open-source PDF suite</string>
+    <string name="home_tools_available">6 Tools Available</string>
+    <string name="home_badge_new">NEW</string>
+    <string name="home_recent_documents">Recent Documents</string>
+    <string name="home_see_all">See All</string>
+    <string name="home_recent_empty">Processed PDF and PPTX files will appear here for quick access.</string>
+    <string name="tools_section_title">PDF Tools</string>
+    <string name="logo_content_desc">PdfStudio Go Logo</string>
+
+    <!-- Tool Cards (6-Card Home Grid + Internal Routes) -->
+    <string name="tool_merge_title">Merge PDF</string>
+    <string name="tool_merge_subtitle">Combine multiple PDFs in custom order</string>
+    <string name="tool_split_title">Split PDF</string>
+    <string name="tool_split_subtitle">Extract ranges or split every page</string>
+    <string name="tool_compress_title">Compress PDF</string>
+    <string name="tool_compress_subtitle">Shrink file size with 300 / 150 / 96 DPI</string>
+    <string name="tool_edit_delete_title">Edit &amp; Delete Pages</string>
+    <string name="tool_edit_delete_subtitle">Reorder, rotate, insert, or remove pages</string>
+    <string name="tool_page_editor_title">Page Editor</string>
+    <string name="tool_page_editor_subtitle">Edit text, whiteout, draw, and highlight</string>
+    <string name="tool_pptx_pdf_title">PPTX ↔ PDF</string>
+    <string name="tool_pptx_pdf_subtitle">Convert slides to PDF or PDF to PPTX</string>
+    <string name="tool_pdf_to_pptx_title">PDF to PPTX</string>
+    <string name="tool_pdf_to_pptx_subtitle">Export pages as a 16:9 presentation</string>
+    <string name="tool_pptx_to_pdf_title">PPTX to PDF</string>
+    <string name="tool_pptx_to_pdf_subtitle">Convert slide decks to multi-page PDF</string>
+    <string name="tool_images_to_pdf_title">Images to PDF</string>
+    <string name="tool_images_to_pdf_subtitle">Turn photos into a clean PDF document</string>
+    <string name="tool_delete_pages_title">Delete Pages</string>
+    <string name="tool_delete_pages_subtitle">Visually mark and remove unwanted pages</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Back</string>
+    <string name="action_open">Open</string>
+    <string name="action_share">Share</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_copy_as">Save Copy As</string>
+    <string name="action_done">Done</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_rotate">Rotate</string>
+    <string name="action_add_page">Add Page</string>
+    <string name="action_clear_all">Clear All</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="action_remove_history">Remove from history</string>
+
+    <!-- Processing & Result Sheet -->
+    <string name="processing_title">Processing Locally</string>
+    <string name="processing_default_status">Working locally on your device…</string>
+    <string name="result_complete_format">%1$s Complete</string>
+    <string name="result_files_generated">%1$d files generated</string>
+    <string name="result_output_size">Output Size</string>
+    <string name="result_smaller_format">-%1$d%% smaller</string>
+    <string name="result_slides">Slides</string>
+    <string name="result_pages">Pages</string>
+    <string name="result_saved_downloads">Saved to Downloads/PdfStudioGo</string>
+    <string name="page_blank_label">Blank Page</string>
+    <string name="page_preview_cd">Page preview</string>
+
+    <!-- File Queue Screen -->
+    <string name="queue_drop_release">Release to add files</string>
+    <string name="queue_drop_prompt">Drop files here or browse</string>
+    <string name="queue_hint_pptx">Supports .pptx presentations • Drag &amp; drop ready</string>
+    <string name="queue_hint_images">Supports JPG, PNG, WebP • Multi-select supported</string>
+    <string name="queue_hint_pdf">Supports .pdf documents • Tablet &amp; DeX drag-drop</string>
+    <string name="queue_select_files">Select Files</string>
+    <string name="queue_device_storage">Device Storage</string>
+    <string name="queue_recent_files">Recent Files</string>
+    <string name="queue_header_format">File Queue (%1$d)</string>
+    <string name="queue_reorder_hint">Use arrows to reorder</string>
+    <string name="queue_pick_recent_title">Pick from Recent Files</string>
+    <string name="queue_no_compatible_recent">No compatible recent files available yet. Choose a file from Device Storage.</string>
+    <string name="queue_conversion_direction">Conversion Direction</string>
+    <string name="queue_dir_pdf_to_pptx">PDF → PPTX</string>
+    <string name="queue_dir_pptx_to_pdf">PPTX → PDF</string>
+    <string name="queue_btn_merge_count">Merge %1$d PDFs</string>
+    <string name="queue_btn_merge_min">Add at least 2 PDFs</string>
+    <string name="queue_btn_split">Split PDF</string>
+    <string name="queue_btn_compress_dpi">Compress at %1$d DPI</string>
+    <string name="queue_btn_pdf_to_pptx">Convert to PPTX (%1$d DPI)</string>
+    <string name="queue_btn_pptx_to_pdf">Convert Slides to PDF</string>
+    <string name="queue_btn_images_single">Create PDF (1 image)</string>
+    <string name="queue_btn_images_plural">Create PDF (%1$d images)</string>
+    <string name="queue_btn_open_edit_pages">Open Page Organizer</string>
+    <string name="queue_btn_open_page_editor">Edit Page %1$d</string>
+    <string name="queue_btn_delete_pages">Select Pages to Delete</string>
+
+    <!-- Tool Options -->
+    <string name="opt_split_title">Split Options</string>
+    <string name="opt_split_range">Page Range</string>
+    <string name="opt_split_every">Every Page</string>
+    <string name="opt_split_chunks">Fixed Chunks</string>
+    <string name="opt_split_range_label">Pages (e.g. 1-3, 5)</string>
+    <string name="opt_split_doc_pages">Document has %1$d pages</string>
+    <string name="opt_split_every_desc">Saves each of the %1$d pages as an individual PDF file.</string>
+    <string name="opt_split_pages_per_file">Pages per file</string>
+
+    <string name="opt_compress_title">Compression Level</string>
+    <string name="opt_compress_high">High Quality</string>
+    <string name="opt_compress_high_sub">300 DPI • Sharp detail</string>
+    <string name="opt_compress_balanced">Balanced</string>
+    <string name="opt_compress_balanced_sub">150 DPI • Recommended</string>
+    <string name="opt_compress_max">Maximum</string>
+    <string name="opt_compress_max_sub">96 DPI • Smallest file</string>
+
+    <string name="opt_slide_quality">Slide Render Quality</string>
+    <string name="opt_page_layout">Page Layout</string>
+    <string name="opt_page_size">Page Size</string>
+    <string name="opt_page_size_a4">A4</string>
+    <string name="opt_page_size_letter">US Letter</string>
+    <string name="opt_page_size_fit">Fit Image</string>
+    <string name="opt_margins">Margins</string>
+    <string name="opt_margin_none">None</string>
+    <string name="opt_margin_small">Small</string>
+    <string name="opt_margin_medium">Medium</string>
+    <string name="opt_choose_page_title">Choose Page to Edit</string>
+    <string name="opt_choose_page_subtitle">Select which page of this PDF to open in Page Editor</string>
+    <string name="opt_dpi_format">%1$d DPI</string>
+
+    <!-- Units -->
+    <string name="unit_page_singular">1 page</string>
+    <string name="unit_page_plural">%1$d pages</string>
+    <string name="unit_slide_singular">1 slide</string>
+    <string name="unit_slide_plural">%1$d slides</string>
+    <string name="page_number_format">Page %1$d</string>
+
+    <!-- Edit & Delete Pages + 3-Dot Menu -->
+    <string name="edit_pages_title">Edit Pages</string>
+    <string name="edit_pages_selected_suffix"> • %1$d selected</string>
+    <string name="edit_pages_delete_mode">Delete Mode</string>
+    <string name="edit_pages_delete_count">Delete (%1$d)</string>
+    <string name="edit_pages_add_blank">Insert Blank Page</string>
+    <string name="edit_pages_add_blank_sub">Adds a clean white page matching this document\'s size</string>
+    <string name="edit_pages_add_image">Insert Image as Page</string>
+    <string name="edit_pages_add_image_sub">Pick a photo or scan from your device</string>
+    <string name="edit_pages_more_actions">Page actions</string>
+    <string name="edit_pages_drag_reorder_cd">Drag to reorder</string>
+    <string name="edit_pages_selected_cd">Selected</string>
+
+    <!-- 3-Dot Page Action Sheet -->
+    <string name="page_menu_title">Page %1$d Actions</string>
+    <string name="page_menu_edit_content">Edit Page Content</string>
+    <string name="page_menu_delete_page">Delete Page</string>
+    <string name="page_menu_rotate_cw">Rotate 90° Clockwise</string>
+    <string name="page_menu_rotate_ccw">Rotate 90° Counter-Clockwise</string>
+    <string name="page_menu_insert_blank_after">Insert Blank Page After</string>
+    <string name="page_menu_extract_page">Extract Page as Separate PDF</string>
+    <string name="page_menu_move_reorder">Move Page / Reorder</string>
+
+    <!-- Move Page Dialog -->
+    <string name="move_page_title">Move Page %1$d</string>
+    <string name="move_page_hint">Choose a new position (1–%1$d) or use move earlier/later buttons.</string>
+    <string name="move_page_position">Target Position</string>
+    <string name="move_page_earlier">Move Earlier</string>
+    <string name="move_page_later">Move Later</string>
+    <string name="move_page_confirm">Move</string>
+
+    <!-- Delete Pages Screen -->
+    <string name="delete_pages_marked_singular">1 page marked</string>
+    <string name="delete_pages_marked_plural">%1$d pages marked</string>
+    <string name="delete_pages_odd">Odd Pages</string>
+    <string name="delete_pages_even">Even Pages</string>
+    <string name="delete_pages_clear">Clear Selection</string>
+    <string name="delete_pages_keep_one">Keep at least 1 page remaining in the PDF.</string>
+    <string name="delete_pages_tap_prompt">Tap Pages to Mark</string>
+    <string name="delete_pages_confirm_singular">Delete 1 Page</string>
+    <string name="delete_pages_confirm_plural">Delete %1$d Pages</string>
+    <string name="delete_pages_marked_badge">Marked</string>
+    <string name="delete_pages_marked_cd">Marked for deletion</string>
+
+    <!-- Page Editor Screen -->
+    <string name="page_editor_title">Page Editor</string>
+    <string name="page_editor_page_counter">Page %1$d / %2$d</string>
+    <string name="page_editor_apply_changes">Apply Changes</string>
+    <string name="editor_tool_text_edit">Text Edit</string>
+    <string name="editor_tool_whiteout">Whiteout</string>
+    <string name="editor_tool_pen">Pen</string>
+    <string name="editor_tool_highlighter">Highlighter</string>
+    <string name="editor_tool_add_text">Add Text</string>
+    <string name="editor_stroke_width">Stroke</string>
+    <string name="editor_text_size">Size</string>
+    <string name="editor_tap_hint_text_edit">Tap to place replacement text • Drag box to align • Drag corner to resize</string>
+    <string name="editor_tap_hint_add_text">Tap to place text • Drag box to align • Pinch with 2 fingers to zoom</string>
+    <string name="editor_tap_hint_whiteout">Drag across any area to cover it with whiteout • Pinch with 2 fingers to zoom</string>
+    <string name="editor_tap_hint_pen">Draw freehand on the page • Pinch with 2 fingers to zoom &amp; pan</string>
+    <string name="editor_tap_hint_highlighter">Drag to highlight areas • Pinch with 2 fingers to zoom &amp; pan</string>
+    <string name="editor_font_sans">Sans-Serif</string>
+    <string name="editor_font_serif">Serif</string>
+    <string name="editor_font_mono">Monospace</string>
+    <string name="editor_style_bold">Bold</string>
+    <string name="editor_style_italic">Italic</string>
+    <string name="editor_decrease_size">Decrease font size</string>
+    <string name="editor_increase_size">Increase font size</string>
+    <string name="editor_zoom_reset">Reset zoom to 100%</string>
+    <string name="editor_edit_selected_text">Edit Text</string>
+    <string name="editor_delete_selected_text">Delete</string>
+    <string name="editor_dialog_text_edit_title">Edit / Replace Text</string>
+    <string name="editor_dialog_add_text_title">Add Text</string>
+    <string name="editor_dialog_text_placeholder">Type your text…</string>
+    <string name="editor_dialog_text_edit_note">Places an opaque white background behind your text to cover existing content.</string>
+    <string name="editor_color_black">Black</string>
+    <string name="editor_color_red">Crimson</string>
+    <string name="editor_color_blue">Blue</string>
+    <string name="editor_color_green">Green</string>
+    <string name="editor_color_yellow">Yellow</string>
+    <string name="editor_color_white">White</string>
+    <string name="editor_render_failed">Could not render this page.</string>
+
+    <!-- Recent Screen -->
+    <string name="recent_title">Recent Files</string>
+    <string name="recent_count_format">%1$d processed locally</string>
+    <string name="recent_filter_all">All</string>
+    <string name="recent_filter_pdf">PDF</string>
+    <string name="recent_filter_pptx">PPTX</string>
+    <string name="recent_empty_title">No recent files yet</string>
+    <string name="recent_empty_subtitle">Documents you merge, split, compress, edit, or convert will appear here for quick access.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Customize theme, rendering quality, and export behavior</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_system">System</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_desc">System follows your device language.</string>
+    <string name="lang_system">System</string>
+    <string name="lang_turkish">Türkçe</string>
+    <string name="lang_english">English</string>
+    <string name="settings_default_dpi">Default Export DPI</string>
+    <string name="settings_dpi_desc">Higher DPI yields sharper PDF renders and slides at a slightly larger file size.</string>
+    <string name="settings_export_prefs">Export Preferences</string>
+    <string name="settings_preserve_aspect">Preserve original aspect ratio</string>
+    <string name="settings_preserve_aspect_sub">Keep page and image proportions when fitting into PDF or 16:9 slides</string>
+    <string name="settings_auto_save">Auto-save to Downloads</string>
+    <string name="settings_auto_save_sub">Automatically export results into Downloads/PdfStudioGo</string>
+    <string name="settings_custom_fonts">Custom Fonts</string>
+    <string name="settings_custom_fonts_desc">Import .ttf or .otf font files to use them directly in the Page Editor and PDF exports.</string>
+    <string name="settings_import_font">Import Font (.ttf / .otf)</string>
+    <string name="settings_custom_fonts_empty">No custom fonts imported yet.</string>
+    <string name="settings_delete_font_cd">Delete custom font</string>
+    <string name="msg_font_imported">Imported font: %1$s</string>
+    <string name="msg_font_import_failed">Please select a valid .ttf or .otf font file.</string>
+    <string name="msg_font_deleted">Removed font: %1$s</string>
+    <string name="editor_font_custom_section">Custom Fonts</string>
+    <string name="settings_about_title">About PdfStudio Go</string>
+    <string name="settings_about_version">v1.1.0 • Made by Halil • Open Source</string>
+    <string name="settings_privacy_note" formatted="false">100% Local Processing • Zero internet permission, zero analytics, files stay on your device.</string>
+
+    <!-- ViewModel Snackbars & Statuses -->
+    <string name="msg_cannot_read_file">Could not read selected file.</string>
+    <string name="msg_file_unavailable">File is no longer available on device.</string>
+    <string name="msg_no_readable_pages">This PDF has no readable pages.</string>
+    <string name="msg_keep_one_page">Keep at least 1 page in the document.</string>
+    <string name="msg_cannot_read_image">Could not read selected image.</string>
+    <string name="msg_cannot_open_shared">Could not open shared file.</string>
+    <string name="msg_copy_saved">Copy saved successfully.</string>
+    <string name="msg_copy_failed">Could not save copy.</string>
+    <string name="msg_no_viewer">No compatible viewer app installed.</string>
+    <string name="msg_cannot_open_file">Could not open file.</string>
+    <string name="msg_starting_task">Starting %1$s…</string>
+    <string name="msg_task_failed">%1$s failed.</string>
+    <string name="msg_extract_page_label">Extract Page</string>
+    <string name="msg_page_annotated_label">Page Edited</string>
+    <string name="msg_label_merged">Merged</string>
+    <string name="msg_label_split">Split</string>
+    <string name="msg_label_compressed">Compressed</string>
+    <string name="msg_label_edited">Edited</string>
+    <string name="msg_label_deleted">Pages Deleted</string>
+    <string name="msg_label_extracted">Extracted</string>
+    <string name="msg_label_pdf_to_pptx">PDF → PPTX</string>
+    <string name="msg_label_pptx_to_pdf">PPTX → PDF</string>
+    <string name="msg_label_images_to_pdf">Images → PDF</string>
+</resources>

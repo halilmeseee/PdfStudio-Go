@@ -1,0 +1,5 @@
+-keepattributes *Annotation*
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keep class com.halil.pdfstudiogo.data.** { *; }
+-keep class com.halil.pdfstudiogo.model.** { *; }
+-dontwarn org.xmlpull.v1.**

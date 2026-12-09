@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PdfStudio Go</string>
+
+    <!-- Navigation Dock -->
+    <string name="dock_tools">Araçlar</string>
+    <string name="dock_recent">Son Dosyalar</string>
+    <string name="dock_settings">Ayarlar</string>
+
+    <!-- Home / Tools Screen -->
+    <string name="home_welcome_title">PdfStudio Go\'ya Hoş Geldiniz</string>
+    <string name="home_welcome_subtitle" formatted="false">Hızlı, %100 çevrimdışı açık kaynaklı PDF paketi</string>
+    <string name="home_tools_available">6 Araç Kullanılabilir</string>
+    <string name="home_badge_new">YENİ</string>
+    <string name="home_recent_documents">Son Belgeler</string>
+    <string name="home_see_all">Tümünü Gör</string>
+    <string name="home_recent_empty">İşlenen PDF ve PPTX dosyalarınız hızlı erişim için burada görünür.</string>
+    <string name="tools_section_title">PDF Araçları</string>
+    <string name="logo_content_desc">PdfStudio Go Logosu</string>
+
+    <!-- Tool Cards (6-Card Home Grid + Internal Routes) -->
+    <string name="tool_merge_title">PDF Birleştir</string>
+    <string name="tool_merge_subtitle">Birden fazla PDF\'yi sırayla birleştirin</string>
+    <string name="tool_split_title">PDF Böl</string>
+    <string name="tool_split_subtitle">Sayfa aralığı çıkarın veya her sayfayı bölün</string>
+    <string name="tool_compress_title">PDF Sıkıştır</string>
+    <string name="tool_compress_subtitle">300 / 150 / 96 DPI ile boyutu küçültün</string>
+    <string name="tool_edit_delete_title">Sayfaları Düzenle ve Sil</string>
+    <string name="tool_edit_delete_subtitle">Sıralayın, döndürün, ekleyin veya kaldırın</string>
+    <string name="tool_page_editor_title">Sayfa Düzenleyici</string>
+    <string name="tool_page_editor_subtitle">Metin düzenleyin, daksil, çizim ve vurgu ekleyin</string>
+    <string name="tool_pptx_pdf_title">PPTX ↔ PDF</string>
+    <string name="tool_pptx_pdf_subtitle">Slaytları PDF\'ye veya PDF\'yi PPTX\'e dönüştürün</string>
+    <string name="tool_pdf_to_pptx_title">PDF\'den PPTX\'e</string>
+    <string name="tool_pdf_to_pptx_subtitle">Sayfaları 16:9 sunum olarak dışa aktarın</string>
+    <string name="tool_pptx_to_pdf_title">PPTX\'ten PDF\'ye</string>
+    <string name="tool_pptx_to_pdf_subtitle">Slaytları çok sayfalı PDF\'ye dönüştürün</string>
+    <string name="tool_images_to_pdf_title">Görsellerden PDF\'ye</string>
+    <string name="tool_images_to_pdf_subtitle">Fotoğrafları temiz bir PDF belgesine dönüştürün</string>
+    <string name="tool_delete_pages_title">Sayfa Sil</string>
+    <string name="tool_delete_pages_subtitle">İstenmeyen sayfaları görsel olarak işaretleyip kaldırın</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="action_back">Geri</string>
+    <string name="action_open">Aç</string>
+    <string name="action_share">Paylaş</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_save_copy_as">Kopyayı Farklı Kaydet</string>
+    <string name="action_done">Tamam</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_apply">Uygula</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_remove">Kaldır</string>
+    <string name="action_rotate">Döndür</string>
+    <string name="action_add_page">Sayfa Ekle</string>
+    <string name="action_clear_all">Tümünü Temizle</string>
+    <string name="action_undo">Geri Al</string>
+    <string name="action_redo">Yinele</string>
+    <string name="action_move_up">Yukarı taşı</string>
+    <string name="action_move_down">Aşağı taşı</string>
+    <string name="action_remove_history">Geçmişten kaldır</string>
+
+    <!-- Processing & Result Sheet -->
+    <string name="processing_title">Yerel Olarak İşleniyor</string>
+    <string name="processing_default_status">Cihazınızda yerel olarak çalışılıyor…</string>
+    <string name="result_complete_format">%1$s Tamamlandı</string>
+    <string name="result_files_generated">%1$d dosya oluşturuldu</string>
+    <string name="result_output_size">Çıktı Boyutu</string>
+    <string name="result_smaller_format">-%1$d%% daha küçük</string>
+    <string name="result_slides">Slayt</string>
+    <string name="result_pages">Sayfa</string>
+    <string name="result_saved_downloads">İndirilenler/PdfStudioGo klasörüne kaydedildi</string>
+    <string name="page_blank_label">Boş Sayfa</string>
+    <string name="page_preview_cd">Sayfa önizlemesi</string>
+
+    <!-- File Queue Screen -->
+    <string name="queue_drop_release">Dosyaları eklemek için bırakın</string>
+    <string name="queue_drop_prompt">Dosyaları buraya bırakın veya seçin</string>
+    <string name="queue_hint_pptx">.pptx sunumları destekler • Sürükle ve bırak hazır</string>
+    <string name="queue_hint_images">JPG, PNG, WebP destekler • Çoklu seçim destekli</string>
+    <string name="queue_hint_pdf">.pdf belgeleri destekler • Tablet ve DeX sürükle-bırak</string>
+    <string name="queue_select_files">Dosya Seç</string>
+    <string name="queue_device_storage">Cihaz Depolama</string>
+    <string name="queue_recent_files">Son Dosyalar</string>
+    <string name="queue_header_format">Dosya Kuyruğu (%1$d)</string>
+    <string name="queue_reorder_hint">Sıralamak için okları kullanın</string>
+    <string name="queue_pick_recent_title">Son Dosyalardan Seç</string>
+    <string name="queue_no_compatible_recent">Henüz uyumlu son dosya yok. Cihaz Depolama\'dan bir dosya seçin.</string>
+    <string name="queue_conversion_direction">Dönüştürme Yönü</string>
+    <string name="queue_dir_pdf_to_pptx">PDF → PPTX</string>
+    <string name="queue_dir_pptx_to_pdf">PPTX → PDF</string>
+    <string name="queue_btn_merge_count">%1$d PDF\'yi Birleştir</string>
+    <string name="queue_btn_merge_min">En az 2 PDF ekleyin</string>
+    <string name="queue_btn_split">PDF\'yi Böl</string>
+    <string name="queue_btn_compress_dpi">%1$d DPI ile Sıkıştır</string>
+    <string name="queue_btn_pdf_to_pptx">PPTX\'e Dönüştür (%1$d DPI)</string>
+    <string name="queue_btn_pptx_to_pdf">Slaytları PDF\'ye Dönüştür</string>
+    <string name="queue_btn_images_single">PDF Oluştur (1 görsel)</string>
+    <string name="queue_btn_images_plural">PDF Oluştur (%1$d görsel)</string>
+    <string name="queue_btn_open_edit_pages">Sayfa Düzenini Aç</string>
+    <string name="queue_btn_open_page_editor">Sayfa %1$d\'i Düzenle</string>
+    <string name="queue_btn_delete_pages">Silinecek Sayfaları Seç</string>
+
+    <!-- Tool Options -->
+    <string name="opt_split_title">Bölme Seçenekleri</string>
+    <string name="opt_split_range">Sayfa Aralığı</string>
+    <string name="opt_split_every">Her Sayfa</string>
+    <string name="opt_split_chunks">Sabit Parçalar</string>
+    <string name="opt_split_range_label">Sayfalar (örn. 1-3, 5)</string>
+    <string name="opt_split_doc_pages">Belgede %1$d sayfa var</string>
+    <string name="opt_split_every_desc">%1$d sayfanın her birini ayrı bir PDF dosyası olarak kaydeder.</string>
+    <string name="opt_split_pages_per_file">Dosya başına sayfa</string>
+
+    <string name="opt_compress_title">Sıkıştırma Seviyesi</string>
+    <string name="opt_compress_high">Yüksek Kalite</string>
+    <string name="opt_compress_high_sub">300 DPI • Keskin detay</string>
+    <string name="opt_compress_balanced">Dengeli</string>
+    <string name="opt_compress_balanced_sub">150 DPI • Önerilen</string>
+    <string name="opt_compress_max">Maksimum</string>
+    <string name="opt_compress_max_sub">96 DPI • En küçük boyut</string>
+
+    <string name="opt_slide_quality">Slayt Çıktı Kalitesi</string>
+    <string name="opt_page_layout">Sayfa Düzeni</string>
+    <string name="opt_page_size">Sayfa Boyutu</string>
+    <string name="opt_page_size_a4">A4</string>
+    <string name="opt_page_size_letter">US Letter</string>
+    <string name="opt_page_size_fit">Görsele Sığdır</string>
+    <string name="opt_margins">Kenar Boşlukları</string>
+    <string name="opt_margin_none">Yok</string>
+    <string name="opt_margin_small">Küçük</string>
+    <string name="opt_margin_medium">Orta</string>
+    <string name="opt_choose_page_title">Düzenlenecek Sayfayı Seçin</string>
+    <string name="opt_choose_page_subtitle">Sayfa Düzenleyici\'de açılacak PDF sayfasını seçin</string>
+    <string name="opt_dpi_format">%1$d DPI</string>
+
+    <!-- Units -->
+    <string name="unit_page_singular">1 sayfa</string>
+    <string name="unit_page_plural">%1$d sayfa</string>
+    <string name="unit_slide_singular">1 slayt</string>
+    <string name="unit_slide_plural">%1$d slayt</string>
+    <string name="page_number_format">Sayfa %1$d</string>
+
+    <!-- Edit & Delete Pages + 3-Dot Menu -->
+    <string name="edit_pages_title">Sayfaları Düzenle</string>
+    <string name="edit_pages_selected_suffix"> • %1$d seçili</string>
+    <string name="edit_pages_delete_mode">Silme Modu</string>
+    <string name="edit_pages_delete_count">Sil (%1$d)</string>
+    <string name="edit_pages_add_blank">Boş Sayfa Ekle</string>
+    <string name="edit_pages_add_blank_sub">Belge boyutuna uygun temiz beyaz bir sayfa ekler</string>
+    <string name="edit_pages_add_image">Görseli Sayfa Olarak Ekle</string>
+    <string name="edit_pages_add_image_sub">Cihazınızdan fotoğraf veya tarama seçin</string>
+    <string name="edit_pages_more_actions">Sayfa işlemleri</string>
+    <string name="edit_pages_drag_reorder_cd">Sıralamak için sürükleyin</string>
+    <string name="edit_pages_selected_cd">Seçili</string>
+
+    <!-- 3-Dot Page Action Sheet -->
+    <string name="page_menu_title">Sayfa %1$d İşlemleri</string>
+    <string name="page_menu_edit_content">Sayfa İçeriğini Düzenle</string>
+    <string name="page_menu_delete_page">Sayfayı Sil</string>
+    <string name="page_menu_rotate_cw">90° Saat Yönünde Döndür</string>
+    <string name="page_menu_rotate_ccw">90° Saat Yönünün Tersine Döndür</string>
+    <string name="page_menu_insert_blank_after">Sonrasına Boş Sayfa Ekle</string>
+    <string name="page_menu_extract_page">Sayfayı Ayrı PDF Olarak Çıkar</string>
+    <string name="page_menu_move_reorder">Sayfayı Taşı / Sırala</string>
+
+    <!-- Move Page Dialog -->
+    <string name="move_page_title">Sayfa %1$d Taşı</string>
+    <string name="move_page_hint">Yeni konum seçin (1–%1$d) veya önceki/sonraki düğmelerini kullanın.</string>
+    <string name="move_page_position">Hedef Konum</string>
+    <string name="move_page_earlier">Öne Taşı</string>
+    <string name="move_page_later">Arkaya Taşı</string>
+    <string name="move_page_confirm">Taşı</string>
+
+    <!-- Delete Pages Screen -->
+    <string name="delete_pages_marked_singular">1 sayfa işaretli</string>
+    <string name="delete_pages_marked_plural">%1$d sayfa işaretli</string>
+    <string name="delete_pages_odd">Tek Sayfalar</string>
+    <string name="delete_pages_even">Çift Sayfalar</string>
+    <string name="delete_pages_clear">Seçimi Temizle</string>
+    <string name="delete_pages_keep_one">PDF\'de en az 1 sayfa bırakılmalıdır.</string>
+    <string name="delete_pages_tap_prompt">İşaretlemek İçin Sayfalara Dokunun</string>
+    <string name="delete_pages_confirm_singular">1 Sayfayı Sil</string>
+    <string name="delete_pages_confirm_plural">%1$d Sayfayı Sil</string>
+    <string name="delete_pages_marked_badge">İşaretli</string>
+    <string name="delete_pages_marked_cd">Silmek için işaretli</string>
+
+    <!-- Page Editor Screen -->
+    <string name="page_editor_title">Sayfa Düzenleyici</string>
+    <string name="page_editor_page_counter">Sayfa %1$d / %2$d</string>
+    <string name="page_editor_apply_changes">Değişiklikleri Uygula</string>
+    <string name="editor_tool_text_edit">Metin Düzenle</string>
+    <string name="editor_tool_whiteout">Daksil</string>
+    <string name="editor_tool_pen">Kalem</string>
+    <string name="editor_tool_highlighter">Fosforlu</string>
+    <string name="editor_tool_add_text">Metin Ekle</string>
+    <string name="editor_stroke_width">Kalınlık</string>
+    <string name="editor_text_size">Boyut</string>
+    <string name="editor_tap_hint_text_edit">Metin yerleştirmek için dokunun • Hizalamak için kutuyu, boyutlandırmak için köşeyi sürükleyin</string>
+    <string name="editor_tap_hint_add_text">Metin eklemek için dokunun • Hizalamak için sürükleyin • 2 parmakla yakınlaştırın</string>
+    <string name="editor_tap_hint_whiteout">Daksil için sürükleyin • 2 parmakla yakınlaştırıp kaydırın</string>
+    <string name="editor_tap_hint_pen">Sayfaya serbestçe çizin • 2 parmakla yakınlaştırıp kaydırın</string>
+    <string name="editor_tap_hint_highlighter">Vurgulamak için sürükleyin • 2 parmakla yakınlaştırıp kaydırın</string>
+    <string name="editor_font_sans">Sans-Serif</string>
+    <string name="editor_font_serif">Serif</string>
+    <string name="editor_font_mono">Monospace</string>
+    <string name="editor_style_bold">Kalın</string>
+    <string name="editor_style_italic">İtalik</string>
+    <string name="editor_decrease_size">Yazı boyutunu küçült</string>
+    <string name="editor_increase_size">Yazı boyutunu büyüt</string>
+    <string name="editor_zoom_reset">Yakınlaştırmayı %100\'e sıfırla</string>
+    <string name="editor_edit_selected_text">Düzenle</string>
+    <string name="editor_delete_selected_text">Sil</string>
+    <string name="editor_dialog_text_edit_title">Metni Düzenle / Değiştir</string>
+    <string name="editor_dialog_add_text_title">Metin Ekle</string>
+    <string name="editor_dialog_text_placeholder">Metninizi yazın…</string>
+    <string name="editor_dialog_text_edit_note">Alttaki mevcut içeriği gizlemek için metnin arkasına opak beyaz zemin ekler.</string>
+    <string name="editor_color_black">Siyah</string>
+    <string name="editor_color_red">Kırmızı</string>
+    <string name="editor_color_blue">Mavi</string>
+    <string name="editor_color_green">Yeşil</string>
+    <string name="editor_color_yellow">Sarı</string>
+    <string name="editor_color_white">Beyaz</string>
+    <string name="editor_render_failed">Bu sayfa oluşturulamadı.</string>
+
+    <!-- Recent Screen -->
+    <string name="recent_title">Son Dosyalar</string>
+    <string name="recent_count_format">%1$d dosya yerel olarak işlendi</string>
+    <string name="recent_filter_all">Tümü</string>
+    <string name="recent_filter_pdf">PDF</string>
+    <string name="recent_filter_pptx">PPTX</string>
+    <string name="recent_empty_title">Henüz son dosya yok</string>
+    <string name="recent_empty_subtitle">Birleştirdiğiniz, böldüğünüz, sıkıştırdığınız, düzenlediğiniz veya dönüştürdüğünüz belgeler burada görünür.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_subtitle">Tema, çıktı kalitesi ve dışa aktarma davranışını özelleştirin</string>
+    <string name="settings_appearance">Görünüm</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_system">Sistem</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_language_desc">Sistem seçeneği cihazınızın dilini kullanır.</string>
+    <string name="lang_system">Sistem</string>
+    <string name="lang_turkish">Türkçe</string>
+    <string name="lang_english">English</string>
+    <string name="settings_default_dpi">Varsayılan Dışa Aktarma DPI</string>
+    <string name="settings_dpi_desc">Yüksek DPI, biraz daha büyük dosya boyutu karşılığında daha net PDF ve slayt çıktısı sağlar.</string>
+    <string name="settings_export_prefs">Dışa Aktarma Tercihleri</string>
+    <string name="settings_preserve_aspect">Orijinal en-boy oranını koru</string>
+    <string name="settings_preserve_aspect_sub">PDF veya 16:9 slaytlara sığdırırken sayfa ve görsel oranlarını korur</string>
+    <string name="settings_auto_save">İndirilenler\'e otomatik kaydet</string>
+    <string name="settings_auto_save_sub">Sonuçları otomatik olarak İndirilenler/PdfStudioGo klasörüne kaydeder</string>
+    <string name="settings_custom_fonts">Özel Yazı Tipleri</string>
+    <string name="settings_custom_fonts_desc">Sayfa Düzenleyici ve PDF çıktılarında kullanmak için .ttf veya .otf yazı tipi dosyalarını içe aktarın.</string>
+    <string name="settings_import_font">Yazı Tipi İçe Aktar (.ttf / .otf)</string>
+    <string name="settings_custom_fonts_empty">Henüz özel yazı tipi içe aktarılmadı.</string>
+    <string name="settings_delete_font_cd">Özel yazı tipini sil</string>
+    <string name="msg_font_imported">Yazı tipi içe aktarıldı: %1$s</string>
+    <string name="msg_font_import_failed">Lütfen geçerli bir .ttf veya .otf yazı tipi dosyası seçin.</string>
+    <string name="msg_font_deleted">Yazı tipi kaldırıldı: %1$s</string>
+    <string name="editor_font_custom_section">Özel Yazı Tipleri</string>
+    <string name="settings_about_title">PdfStudio Go Hakkında</string>
+    <string name="settings_about_version">v1.1.0 • Halil tarafından geliştirildi • Açık Kaynak</string>
+    <string name="settings_privacy_note" formatted="false">%100 Yerel İşleme • İnternet izni yok, takip yok, dosyalarınız cihazınızda kalır.</string>
+
+    <!-- ViewModel Snackbars & Statuses -->
+    <string name="msg_cannot_read_file">Seçilen dosya okunamadı.</string>
+    <string name="msg_file_unavailable">Dosya artık cihazda bulunamıyor.</string>
+    <string name="msg_no_readable_pages">Bu PDF\'de okunabilir sayfa bulunamadı.</string>
+    <string name="msg_keep_one_page">Belgede en az 1 sayfa kalmalıdır.</string>
+    <string name="msg_cannot_read_image">Seçilen görsel okunamadı.</string>
+    <string name="msg_cannot_open_shared">Paylaşılan dosya açılamadı.</string>
+    <string name="msg_copy_saved">Kopya başarıyla kaydedildi.</string>
+    <string name="msg_copy_failed">Kopya kaydedilemedi.</string>
+    <string name="msg_no_viewer">Uyumlu görüntüleyici uygulama yüklü değil.</string>
+    <string name="msg_cannot_open_file">Dosya açılamadı.</string>
+    <string name="msg_starting_task">%1$s başlatılıyor…</string>
+    <string name="msg_task_failed">%1$s başarısız oldu.</string>
+    <string name="msg_extract_page_label">Sayfa Çıkar</string>
+    <string name="msg_page_annotated_label">Sayfa Düzenlendi</string>
+    <string name="msg_label_merged">Birleştirildi</string>
+    <string name="msg_label_split">Bölündü</string>
+    <string name="msg_label_compressed">Sıkıştırıldı</string>
+    <string name="msg_label_edited">Düzenlendi</string>
+    <string name="msg_label_deleted">Sayfalar Silindi</string>
+    <string name="msg_label_extracted">Çıkarıldı</string>
+    <string name="msg_label_pdf_to_pptx">PDF → PPTX</string>
+    <string name="msg_label_pptx_to_pdf">PPTX → PDF</string>
+    <string name="msg_label_images_to_pdf">Görsel → PDF</string>
+</resources>
